@@ -892,8 +892,8 @@ const showcase=(()=>{
   state.text=draft();change(2)
  }
  function reset(){state=clean();change(0)}
- function officeLink(){
-  return `<button class="officeLink" onclick="go('show')"><span>AI Office · Демо</span><b>${state.stage?'Продолжить показ':'Как заполнить отменённую запись'}</b>${icon('right')}</button>`
+ function waitListLink(){
+  return `<button class="waitListLink" onclick="go('show')"><span>Неокортекс Лаб</span><b>${state.stage?'Продолжить показ':'Как работает лист ожидания'}</b>${icon('right')}</button>`
  }
  function card(){
   return `<div class="slotCard"><img src="${photo(service())}" alt=""><div><small>Москва · ${at()} МСК</small><b>${service().name}</b><span>${money()} · ${[14,18].includes(state.id)?45:60} мин</span></div></div>`
@@ -915,12 +915,12 @@ const showcase=(()=>{
  }
  function manager(){
   return `<h1>Лист ожидания</h1><p>Алина оставила запрос на ${hours[state.h]}. В расписании пока нет места.</p>${card()}${rail()}
-  <div class="officeBox"><small>СОБЫТИЕ В РАСПИСАНИИ</small><h2>Клиент предупредил об отмене</h2><p>Освободите время и посмотрите, кого из четырёх человек в листе ожидания можно пригласить.</p></div>`
+  <div class="shiftBox"><small>СОБЫТИЕ В РАСПИСАНИИ</small><h2>Клиент предупредил об отмене</h2><p>Освободите время и посмотрите, кого из четырёх человек в листе ожидания можно пригласить.</p></div>`
  }
  function match(){
   let candidate=next()
   return `<h1>${candidate.name} может прийти</h1>${rail()}
-  <div class="officeBox"><small>AI OFFICE · ПОДБОР ПО УСЛОВИЯМ</small><p>Совпали услуга, время и согласие. Предлагаем место по очереди, одному человеку за раз.</p>
+  <div class="shiftBox"><small>ПОДБОР ПО УСЛОВИЯМ</small><p>Совпали услуга, время и согласие. Предлагаем место по очереди, одному человеку за раз.</p>
   ${queue().map(p=>`<div class="showLine"><b>${p.name}</b><span>${why(p)||(p.name===candidate.name?'✓ Первая в очереди':'Следующая в очереди')}</span></div>`).join('')}</div>
   <label class="showLabel">Черновик для проверки<textarea maxlength="380" oninput="showcase.edit(this.value)">${esc(state.text)}</textarea></label>
   <p class="finePrint">Текст можно изменить. Он появится только на следующем экране демо.</p>`
@@ -933,7 +933,7 @@ const showcase=(()=>{
  }
  function register(){
   return `<h1>Запись подтверждена</h1><p>${next().name} выбрала освободившееся время. Другие приглашения на него остановлены.</p>${card()}${rail()}
-  <div class="officeBox"><small>ИТОГ СМЕНЫ · ДЕМО</small><div class="showLine"><b>Записано</b><span>${money()}</span></div><div class="showLine"><b>Оплачено</b><span>0 ₽</span></div>
+  <div class="shiftBox"><small>ИТОГ СМЕНЫ · ДЕМО</small><div class="showLine"><b>Записано</b><span>${money()}</span></div><div class="showLine"><b>Оплачено</b><span>0 ₽</span></div>
   <p>Перейдите к моменту после визита. Отметьте оплату, чтобы увидеть результат у руководителя.</p></div>
   <button class="showQuiet" onclick="showcase.missed()">Клиент не пришёл</button>`
  }
@@ -953,24 +953,24 @@ const showcase=(()=>{
  function owner(){
   const paid=state.stage===5
   return `<h1>${paid?'Визит состоялся':state.skip.length===2?'Оба клиента отказались':'Клиент не пришёл'}</h1>
-  <div class="officeTotal"><small>МОСКВА · ${at().toUpperCase()} · ДЕМО</small><strong>${paid?money():'0 ₽'}</strong><span>Оплачено по этой записи</span><div class="stageDots">${['Отмена','Подбор','Ответ','Оплата'].map((l,i)=>`<div class="${i===3&&!paid?'dim':''}"><b>${i===3&&!paid?'–':'✓'}</b>${l}</div>`).join('')}</div></div>
+  <div class="shiftTotal"><small>МОСКВА · ${at().toUpperCase()} · ДЕМО</small><strong>${paid?money():'0 ₽'}</strong><span>Оплачено по этой записи</span><div class="stageDots">${['Отмена','Подбор','Ответ','Оплата'].map((l,i)=>`<div class="${i===3&&!paid?'dim':''}"><b>${i===3&&!paid?'–':'✓'}</b>${l}</div>`).join('')}</div></div>
   <p>${paid?'Освободившееся время занял другой посетитель. В отчёт попала только оплаченная услуга.':'В отчёте нет выручки по этой записи.'}</p>
-  <div class="officeBox"><small>AI OFFICE · ИТОГ СМЕНЫ</small>
+  <div class="shiftBox"><small>ИТОГ СМЕНЫ</small>
   <h2>${service().name}</h2><p>Проверено 4 заявки. Подошли две. Приглашений отправлено в демо — ${Math.min(2,state.skip.length+1)}.</p>
   <div class="showLine"><b>Отказов</b><span>${state.skip.length}</span></div>
   <div class="showLine"><b>Подтверждено</b><span>${state.skip.length<2?1:0}</span></div>
   <div class="showLine"><b>Визитов с оплатой</b><span>${paid?1:0}</span></div>
   <p class="finePrint">${paid?'Замена состоялась. Повторно предлагать время не нужно.':state.skip.length===2?'Время осталось свободным. Уведомлять людей без согласия нельзя.':'Бронь не привела к оплате. Для следующей смены стоит проверить напоминания о визите.'}</p></div>
-  <div class="officeBox" id="network"><small>МОДЕЛЬ ДЛЯ СЕТИ</small><h2>А если так работает каждый центр?</h2>
+  <div class="shiftBox" id="network"><small>МОДЕЛЬ ДЛЯ СЕТИ</small><h2>А если так работает каждый центр?</h2>
   <p>Задайте условия для одного центра. Для примера каждый визит стоит ${money()}. Числа можно менять, это не прогноз.</p>
   ${slide('units','Центров в сети',1,200)}
   <div class="showPresets">${[1,3,10,50,200].map(n=>`<button onclick="$('units').value=${n};showcase.adjust('units',${n})">${n}</button>`).join('')}</div>
   ${slide('openings','Отмен за месяц на центр',0,60)}
   ${slide('manual','Сколько замен оплачено сейчас',0,state.openings)}
-  ${slide('recovered','Сколько ожидаете с AI Office',0,state.openings)}
+  ${slide('recovered','Сколько ожидаете с листом ожидания',0,state.openings)}
   <div id="estimate" aria-live="polite">${estimate()}</div><p class="finePrint">Пример расчёта до скидок и расходов. Разница равна числу дополнительных оплаченных замен во всех центрах, умноженному на цену услуги. Фактический результат покажет пилот.</p></div>
   <h2>Как проверить эффект в Москве</h2><p>За месяц сравнить долю отмен, которые закончились оплаченным визитом другого клиента, с предыдущим месяцем. Отдельно измерить время администратора на одну замену.</p>
-  <details><summary>Что нужно для запуска AI Office</summary><p>Согласовать доступ к расписанию и оплатам, правила очереди, обработку согласий и права сотрудников. Подключить сервер центра и уведомления. Проверить на одной точке, затем перенести настройки на другие.</p></details>`
+  <details><summary>Как подключить лист ожидания</summary><p>Согласовать доступ к расписанию и оплатам, правила очереди, обработку согласий и права сотрудников. Подключить сервер центра и уведомления. Проверить на одной точке, затем перенести настройки на другие.</p></details>`
  }
  function view(){
   const step=state.stage
@@ -985,9 +985,9 @@ const showcase=(()=>{
    <div class="showTop"><button onclick="home()">← В приложение</button><button onclick="showcase.reset()">Сначала ↻</button></div>
    <div class="showRoles">${['Клиент','Администратор','Владелец'].map((r,i)=>`<span class="${role===i?'active':''}">${r}</span>`).join('')}</div>
    ${[start,manager,match,inbox,register,owner,owner][step]()}
-   <p class="finePrint">AI Office · Учебный пример. Данные вымышлены, подбор и черновик работают по заданным правилам. Отправки и оплаты нет.</p></div>`
+   <p class="finePrint">Учебный пример. Данные вымышлены, подбор и черновик работают по заданным правилам. Отправки и оплаты нет.</p></div>`
  }
- return {view,officeLink,pick,check,action,reset,edit,decline,adjust,missed:()=>{if(state.stage===4)change(6)}}
+ return {view,waitListLink,pick,check,action,reset,edit,decline,adjust,missed:()=>{if(state.stage===4)change(6)}}
 })()
 
 ;
@@ -1120,7 +1120,7 @@ ${stories([3,1,2])}
 <div class="lanes">${row('compare','Сравнить методы','Формат, время и стоимость','compare')}${row('info','Частые вопросы','О посещении и покупке','faq')}</div>
 <h2>Направления центра</h2><div class="depart">${[[12,'Тестирование',2],[18,'Восстановление',3],[0,'Товары для дома',1]].map(([i,n,k])=>`<button onclick="shopGroup(${k})"><img src="${photo(items[i])}" alt=""><b>${n}</b>${icon('right')}</button>`).join('')}</div>
 <div class="lanes">${row('people','Специалисты','Знакомство с командой','people')}${row('pin','О центре','Адрес и часы работы','about')}</div>
-${showcase.officeLink()}<p class="note">Оздоровительные услуги не заменяют медицинскую диагностику. В демоверсии оплата и запись отключены.</p>`}
+<p class="note">Оздоровительные услуги не заменяют медицинскую диагностику. В демоверсии оплата и запись отключены.</p>`}
 function showLibrary(){
 $('view').innerHTML=`<h1>База знаний</h1>${row('book','Школа центра','80 уроков · 10 видео · скидки до 5%','school')}<label class="field">${icon('search')}<input type="search" aria-label="Поиск по базе знаний" id="find" placeholder="Аппарат, метод или вопрос"></label><div class="chips" id="chips"></div><div id="results"></div>${row('compare','Сравнить методы','Выберите два варианта для сравнения','compare')}`
 $('find').value=query;$('find').oninput=e=>{query=e.target.value;filterArticles()};filterArticles()}
@@ -1146,7 +1146,7 @@ const comparisons=[[0,'Между двумя индукторами, без эл
 function comparePage(){return `<div class="detail">${back('learn','База знаний')}<h1>Сравнение методов</h1><p>Выберите два варианта. Цены указаны за первое посещение, без абонемента.</p><div class="pair">${pair.map((n,j)=>{let [idx,what,time]=comparisons[n],a=library[idx],b=items[a.ids[0]];return `<section><label>Метод ${j+1}<select aria-label="Метод ${j+1}" onchange="if(+this.value===pair[1-${j}])pair[1-${j}]=pair[${j}];pair[${j}]=+this.value;render()">${comparisons.map(([x],k)=>`<option value="${k}" ${k===n?'selected':''}>${library[x].name}</option>`).join('')}</select></label><img src="${artPic(a.img)}" alt=""><b>${a.name}</b><p>${what}</p><small>Время</small><b>${time}</b><small>Стоимость</small><b>${from(b)}${cash(b.price)}</b><button onclick="go('article/${idx}')">Подробнее</button></section>`}).join('')}</div><p class="note">Уточняйте время на беседу и ограничения у специалиста до визита.</p></div>`}
 function people(){return `<div class="detail">${back('start','На главную')}<h1>Специалисты центра</h1><p>Выберите направление, чтобы узнать, что обсудить на первой встрече.</p>${[['Андрей Князев','Нейробаланс','Спросите, как проходит работа с напряжением и по каким признакам вы вместе оцените впечатления от сеанса.'],['Вячеслав Парамонов','Ладка','Встреча начинается с беседы и осмотра. Уточните, какие ручные техники планирует применять специалист.'],['Саида Комарова','Микротоки','Специалист проводит процедуры со слабыми импульсами тока. Спросите о формате сеанса и ограничениях.'],['Наталья Саблина','Краниосакральная биодинамика','Практика с мягким ручным контактом. До начала обсудите продолжительность и положение тела во время встречи.'],['Екатерина Швец','Ароматерапия и психология','Встречи сочетают беседу с подбором ароматов. Узнайте, как проходит знакомство с эфирными маслами.']].map(([n,d,p])=>`<details><summary>${n}<small>${d}</small></summary><p>${p}</p></details>`).join('')}${linkOut(site+'/specialists','Профили на сайте центра')}${row('pin','Как добраться','Адрес и часы работы','about')}</div>`}
 function questions(){return `<div class="detail">${back('start','На главную')}<h1>Частые вопросы</h1>${[['Можно прийти на одну процедуру?','Да, для ряда аппаратов есть ознакомительные сеансы. В карточке выберите разовое посещение вместо курса.'],['Кому доступен повторный комплекс?','Тем, кто уже прошёл первичное тестирование из четырёх методов. Уточните срок повторного визита в центре.'],['Можно ли поставить диагноз по отчёту?','Центр относит процедуры к оздоровительным. Для диагностики и назначения лечения обратитесь к врачу.'],['Как сохранить статью?','Нажмите на значок закладки. Статья появится в разделе «Моё» на этом устройстве. Сердце сохраняет товары и услуги.'],['Можно купить товар и выбрать услугу вместе?','В общей корзине можно менять количество товаров и посещений. Выбор доставки относится только к товарам.'],['Уйдёт ли заказ в центр?','Нет. Здесь вы можете попробовать оформление без оплаты и бронирования. Для реальной записи обратитесь в центр.']].map(([t,p])=>`<details><summary>${t}</summary><p>${p}</p></details>`).join('')}${row('pin','Контакты центра','Перейти к адресу и телефону','about')}</div>`}
-function about(){return `<div class="detail">${back('start','На главную')}<h1>Неокортекс Лаб</h1><img class="scene" src="${artPic(11)}" alt="Помещение центра"><p>Московский центр объединяет аппаратное тестирование, программы восстановления и магазин. Начать знакомство можно с беседы со специалистом.</p><h2>Как нас найти</h2><div class="block"><b>Москва, Павловская, 18, стр. 2</b><p>Метро «Тульская»<br>Ежедневно с 12:00 до 21:00</p><a href="tel:+79362767779">+7 (936) 276-77-79</a><br>${linkOut('https://yandex.ru/maps/?text=Москва%20Павловская%2018%20строение%202','Показать на карте')}<br>${linkOut(site+'/contacts','Контакты на сайте центра')}</div>${row('people','Специалисты','Пять направлений','people')}${row('info','Частые вопросы','О визитах и магазине','faq')}<p class="note">Демоверсия. Заказы, история чтения и избранное сохраняются только в вашем браузере. Источники описаний, фотографий и цен — сайт «Неокортекс Лаб». Актуальные условия уточняйте в центре.</p></div>`}
+function about(){return `<div class="detail">${back('start','На главную')}<h1>Неокортекс Лаб</h1><img class="scene" src="${artPic(11)}" alt="Помещение центра"><p>Московский центр объединяет аппаратное тестирование, программы восстановления и магазин. Начать знакомство можно с беседы со специалистом.</p><h2>Как нас найти</h2><div class="block"><b>Москва, Павловская, 18, стр. 2</b><p>Метро «Тульская»<br>Ежедневно с 12:00 до 21:00</p><a href="tel:+79362767779">+7 (936) 276-77-79</a><br>${linkOut('https://yandex.ru/maps/?text=Москва%20Павловская%2018%20строение%202','Показать на карте')}<br>${linkOut(site+'/contacts','Контакты на сайте центра')}</div>${row('people','Специалисты','Пять направлений','people')}${row('info','Частые вопросы','О визитах и магазине','faq')}${showcase.waitListLink()}<p class="note">Демоверсия. Заказы, история чтения и избранное сохраняются только в вашем браузере. Источники описаний, фотографий и цен — сайт «Неокортекс Лаб». Актуальные условия уточняйте в центре.</p></div>`}
 function myPage(){return `<h1>Моё</h1>${referrals.tile()}${visits.link(true)}${row('book','Моё обучение',allDone()+' из 80 уроков · Общие баллы '+study.bonus,'school')+row('check','Марафон',(study.run?.days.length||0)+' из 21 дней','run')}${dayCard()}${row('orders','История заказов','Демозаказы на этом устройстве','orders')}<h2>Закладки</h2>${saved.length?stories(saved):'<p>Нажмите закладку на статье, чтобы сохранить её здесь.</p>'}<h2>Избранное</h2>${fav.length?'<div class="grid">'+items.filter(a=>fav.includes(a.id)).map(card).join('')+'</div>':'<p>Нажмите сердце в магазине, чтобы сохранить товар или услугу.</p>'}${recent.length?'<h2>Недавно читали</h2>'+stories(recent):''}`}
 
 referrals.banner();$('info').innerHTML=icon('info');history.scrollRestoration='manual';addEventListener('hashchange',route);route()

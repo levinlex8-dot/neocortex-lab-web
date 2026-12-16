@@ -1,7 +1,7 @@
 /* show.css */
 
-.officeLink{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;width:100%;margin-bottom:13px;border-radius:20px;background:#103854;color:white;padding:13px 17px}
-.officeLink span{font-size:12px;color:#a8e8ed}.officeLink svg{grid-column:2;grid-row:1/3}
+.waitListLink{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;width:100%;margin-bottom:13px;border-radius:20px;background:#103854;color:white;padding:13px 17px}
+.waitListLink span{font-size:12px;color:#a8e8ed}.waitListLink svg{grid-column:2;grid-row:1/3}
 .showView{max-width:620px;margin:auto;line-height:1.45;overflow-wrap:anywhere}
 #shell.isShow nav,#shell.isShow header .contactBtn,#shell.isShow header #info,#shell.isShow #guestBar{display:none}
 #shell.isShow header{max-width:calc(620px + 2 * var(--pad));width:100%;margin:0 auto}
@@ -16,12 +16,12 @@
 .showView h2{font-size:20px;margin:10px 0;line-height:1.25}
 .showView p{font-size:15px;margin:12px 0;color:#3b596f}
 .showView .finePrint{font-size:12px;line-height:1.45;color:#536c7e}
-.showHero,.officeTotal{border-radius:24px;padding:clamp(17px,5vw,28px);position:relative;overflow:hidden;background:linear-gradient(125deg,#0b304c,#006364);color:white;isolation:isolate}
+.showHero,.shiftTotal{border-radius:24px;padding:clamp(17px,5vw,28px);position:relative;overflow:hidden;background:linear-gradient(125deg,#0b304c,#006364);color:white;isolation:isolate}
 .showHero img{position:absolute;inset:0;object-fit:cover;height:100%;width:100%;z-index:-2}
 .showHero:after{content:'';position:absolute;inset:0;background:linear-gradient(80deg,#052e4bf7,#032d4bc9 53%,#05283738);z-index:-1}
 .showHero h1{color:white;letter-spacing:-.6px;margin:18px 0 4px;line-height:1.15}
 .showView small{font-weight:700;font-size:11px;letter-spacing:1px;color:#00746b}
-.showHero small,.officeTotal small{color:#aff7eb}
+.showHero small,.shiftTotal small{color:#aff7eb}
 .showLabel{font-weight:650;display:block;margin:15px 0 7px}
 .showLabel select,.showLabel textarea{width:100%;display:block;font:inherit;font-weight:400;font-size:16px;line-height:1.4;margin-top:8px;background:white;border:1px solid #cbdce7;color:var(--ink);border-radius:14px;padding:12px;resize:vertical}
 .showLabel textarea{min-height:145px}
@@ -36,13 +36,13 @@
 .slotCard img{width:70px;height:76px;border-radius:12px;object-fit:cover}
 .slotCard small{color:#526d7d;font-size:12px;letter-spacing:0;font-weight:500}
 .slotCard b,.slotCard span{display:block}.slotCard span{font-size:14px}
-.officeBox,.showMessage{padding:18px;margin:14px 0;background:white;box-shadow:0 3px 14px #12385408;border-radius:20px}
+.shiftBox,.showMessage{padding:18px;margin:14px 0;background:white;box-shadow:0 3px 14px #12385408;border-radius:20px}
 .showMessage{background:linear-gradient(120deg,#d9f6f1,#deedff)}
 .showMessage p{white-space:pre-wrap;color:var(--ink);font-size:17px}
 .showMessage .slotCard img{width:56px;height:64px}
 .showLine{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:14px;border-top:1px solid #e2ebf1;padding:10px 0}
 .showLine span{text-align:right;color:#386077}
-.officeTotal strong{display:block;font-size:36px;margin-top:9px}
+.shiftTotal strong{display:block;font-size:36px;margin-top:9px}
 .stageDots{padding-top:16px;margin-top:19px;border-top:1px solid #ffffff44;font-size:12px;text-align:center}
 .stageDots b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#a5efe1;color:#035654;margin:0 auto 4px}
 .stageDots .dim{opacity:.7}.stageDots .dim b{background:#e2eef8}
@@ -52,7 +52,7 @@
 .showPresets button{background:#e4f2fa;color:#085780;flex:1;padding:10px 0;border-radius:11px}
 #estimate{background:#e1f8f2;padding:14px;border-radius:16px;color:#06584f}
 #estimate b{display:block;font-size:25px}#estimate span{font-size:14px}
-@media(max-width:360px){.showRoles span,.slotRail small{font-size:11px}.showView small{letter-spacing:0}.slotCard img{width:47px;height:58px}.officeBox,.showMessage{padding:14px}.showHero h1{font-size:22px}}
+@media(max-width:360px){.showRoles span,.slotRail small{font-size:11px}.showView small{letter-spacing:0}.slotCard img{width:47px;height:58px}.shiftBox,.showMessage{padding:14px}.showHero h1{font-size:22px}}
 
 #estimate .showLine{border-color:#b8dfd9;padding:9px 0 3px;flex-wrap:wrap}
 #estimate .showLine strong{white-space:nowrap}
@@ -225,7 +225,7 @@ html:has(#contactPanel[open]){overflow:hidden}
 
 .webTop{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
 .webTop>*{min-width:0;margin:0}
-.isLanding #view>.officeLink{margin-top:24px}
+.detail .waitListLink{margin-top:24px}
 @media(min-width:860px){
  body{background:#f5f8fb}
  #shell{max-width:1220px}
